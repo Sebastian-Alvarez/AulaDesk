@@ -350,7 +350,10 @@ Descartados: `bacon` (redundante con RustRover) y `cargo-audit` (cubierto por `c
 - Nombres de rama: `tipo/descripcion-corta`, en inglés y en minúsculas con guiones, con los tipos de Conventional Commits (`feat/`, `fix/`, `docs/`, `refactor/`, `test/`, `ci/`, `chore/`). `spike/` se usa para experimentos que pueden descartarse sin integrarse.
 - Versiones: tags SemVer anotados (`vX.Y.Z`) sobre `main`, en `0.x` mientras la API no sea estable. Una rama `release/X.Y` se crea solo si hay que corregir una versión anterior sin incluir lo nuevo de `main`.
 - Descartado: Git Flow (rama `develop` y ramas de release y hotfix permanentes). Sirve para mantener varias versiones publicadas a la vez; con un solo desarrollador agrega pasos sin beneficio.
-- Dependabot actualiza crates, GitHub Actions, hooks y la versión de Rust.
+- Dependabot actualiza crates, GitHub Actions, hooks y la versión de Rust. Abre los PR una vez al mes, agrupados por ecosistema, y solo con versiones publicadas hace al menos 7 días (`cooldown`). Las actualizaciones de seguridad llegan apenas se publica el aviso.
+- Las versiones major no se ignoran; cómo se integran está pendiente (P-17).
+- Los PR de Dependabot no pasan por `pr-title`. Dependabot genera sus títulos con el prefijo de `dependabot.yml` y no se pueden acortar (los de los hooks incluyen la URL del repositorio).
+- Como el título del PR es el mensaje del commit en `main`, los commits de Dependabot pueden superar los 72 caracteres. Se acepta esta excepción porque el tipo sigue Conventional Commits (`chore(deps):`, `ci(deps):`, `docs(deps):`) y, con auto-merge, no habría forma de acortarlos a mano.
 - `Cargo.lock` se versiona.
 - Los pasos para trabajar con este flujo están en [`CONTRIBUTING.md`](https://github.com/Sebastian-Alvarez/AulaDesk/blob/main/CONTRIBUTING.md).
 
@@ -397,6 +400,9 @@ Descartados: `bacon` (redundante con RustRover) y `cargo-audit` (cubierto por `c
 | P-13 | Toolchain de JavaScript: pnpm o npm, y cómo fijar la versión de Node | Fase 2 |
 | P-14 | `proptest`, `cargo doc` sin advertencias y `typos` | Cuando el núcleo lo requiera (`proptest` con RF-06) |
 | P-15 | Umbral mínimo de cobertura y publicación de resultados (Codecov o similar) | Cuando el núcleo tenga tests |
+| P-16 | cargo-deny bans por plataforma (deny-windows.toml / deny-linux.toml, exclude-dev, skip con razón; advisories, licenses y sources en un job aparte) | Al incorporar Tauri |
+| P-17 | Auto-merge de Dependabot: qué tipos se integran solos, cómo se integran las major, y un título y cuerpo del commit generados por el workflow | Sin fecha |
+| P-18 | Keyring en Linux sin Secret Service (sin gnome-keyring ni KWallet, sesiones sin escritorio, WSL): cómo se detecta, qué ve el usuario y si hay alternativa (no guardar la sesión y pedir login en cada inicio, u otro almacén) | Al desarrollar y probar en Linux |
 
 El identificador de la app (P-12) debe definirse antes de publicar: cambiarlo después hace que los usuarios pierdan su configuración y su sesión.
 

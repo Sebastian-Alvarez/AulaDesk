@@ -19,8 +19,13 @@ concurrency:
 jobs:
   # Corre en cada evento, también si solo se editó la descripción: un job omitido contaría como
   # aprobado y podría ocultar un título inválido.
+  # Excepción: los PR de Dependabot se omiten (cuentan como aprobados). Sus títulos los genera
+  # Dependabot y no se pueden acortar: los de pre-commit incluyen la URL del repositorio y superan
+  # los 72 caracteres (D-30). Se usa el autor del PR y no github.actor, que cambia si una persona
+  # edita o reabre el PR.
   pr-title:
     name: pr-title
+    if: github.event.pull_request.user.login != 'dependabot[bot]'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
