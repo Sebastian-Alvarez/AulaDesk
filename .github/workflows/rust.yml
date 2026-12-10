@@ -33,7 +33,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           # Misma versión que el hook de .pre-commit-config.yaml
-          BETTERLEAKS_VERSION: "1.10.0"
+          BETTERLEAKS_VERSION: "1.10.1"
         run: |
           dir="$RUNNER_TEMP/betterleaks"
           archive="betterleaks_${BETTERLEAKS_VERSION}_linux_x64.tar.gz"
