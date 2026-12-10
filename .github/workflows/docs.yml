@@ -48,7 +48,7 @@ jobs:
         if: steps.filter.outputs.docs != 'true'
         run: echo "El cambio no afecta a la documentación; no se construye el sitio."
 
-      - uses: taiki-e/install-action@25f51f6b1bf4e18876107cece836f4f77ac17c8c # v2.90.7
+      - uses: taiki-e/install-action@b1bff72f9b577aab3eca17ec2d85fb5926c2c457 # v2.90.19
         if: steps.filter.outputs.docs == 'true'
         with:
           tool: just@1.59.0
